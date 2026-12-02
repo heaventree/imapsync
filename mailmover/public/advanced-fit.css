@@ -85,3 +85,20 @@
 
 /* Six run modes (Transfer and Move are separate): keep them on one row */
 @media (min-width:1024px){#modes{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+
+/* Checkboxes line up with their labels in every flag tile */
+@media (min-width:1024px){.flaggrid>div{align-items:center!important}}
+/* A mailbox "Advanced" section is open: drop the roomy spacing so everything still fits the window without scrolling */
+@media (min-width:1024px) and (min-height:701px){
+  body:has(.advopt[open]) #v-setup input:not([type=checkbox]):not([type=radio]){min-height:2.125rem}
+  body:has(.advopt[open]) #v-setup .card [title^="MailMover connects"]>*{min-height:2.125rem}
+  body:has(.advopt[open]) .prov button{min-height:2rem}
+  body:has(.advopt[open]) #v-setup .card.space-y-space-sm>*+*{margin-top:.5rem!important}
+  body:has(.advopt[open]) #v-setup .card .space-y-space-xs>*+*{margin-top:.3rem!important}
+  body:has(.advopt[open]) #v-setup .space-y-space-md>*+*{margin-top:.5rem!important}
+  body:has(.advopt[open]) .deck .flaggrid>div{padding:.4rem .625rem!important}
+  body:has(.advopt[open]) .deck .flaggrid p{display:none}
+  body:has(.advopt[open]) .deck{padding:.5rem .75rem!important}
+  body:has(.advopt[open]) .deck>*+*{margin-top:.3rem!important}
+  body:has(.advopt[open]) .advopt>summary{padding:.1rem 0}
+}
